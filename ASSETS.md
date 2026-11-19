@@ -1,6 +1,6 @@
 # 资产许可（Assets License）
 
-本仓库的**代码**以 [MIT](./LICENSE) 发布。**资产不适用 MIT**——代码开源不等于素材开源。
+本仓库的**代码**以 [PolyForm Noncommercial 1.0.0](./LICENSE) 发布。**资产不适用该许可**——代码许可不等于素材许可。此前以 MIT 发布的版本继续适用 MIT，见 [LICENSE-HISTORY.md](./LICENSE-HISTORY.md)。
 
 ## 适用范围
 
@@ -47,3 +47,7 @@ Character artwork and the Chii Live2D model are © Anime2Real, all rights reserv
 any rights over it. Assets may be used only as part of this plugin, unmodified and non-commercially. Extracting,
 redistributing, bundling into other products, or any commercial use is not permitted. See [NOTICE](./NOTICE)
 for third-party components.
+
+## 模型来源
+
+`assets/live2d/chii.model3.json` 等文件由 [Chobits-Chii-Live2D](https://github.com/Anime2Real/Chobits-Chii-Live2D) 的 `pipeline/export-web.mjs` 从现役运行时模型导出的 web 精简版（1024 贴图 WebP）；来源与体积记录在同目录 `SOURCE.md`。

@@ -2,7 +2,7 @@ chobits-chii-dsh
 Copyright (c) Anime2Real
 
 This product includes the following third-party software. Their licenses apply to those files only and are
-not superseded by the MIT license that covers the rest of this package.
+not superseded by the PolyForm Noncommercial 1.0.0 license that covers the rest of this package. Prior releases were MIT-licensed; that grant remains for those versions.
 
 - PIXI.js 6.5.10 — MIT License
   https://github.com/pixijs/pixijs
