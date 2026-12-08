@@ -60,7 +60,7 @@ Live2D 会同时挑战后两条：需要 host 半伺服资产、需要引入第�
 | B 远程 URL | 一个公开 HTTPS 地址，浏览器跨域拉取 | 17.55 MB | 5–20 s（视网络） | 需要一个公开托管位置 |
 | C 内置精简版 | 随 npm 包发布，host 路由伺服 | 2–3 MB | 最快且开箱即用 | 需先导出 web 变体 |
 
-**关键事实**：`Chobits-Chii-Mascot` 和 `Chobits-Chii-Resource` 都是**私有仓库**，`Chobits-Chii-Mascot-Release`
+**关键事实**：`Chobits-Chii-Mascot` 和 `Chobits-Resource` 都是**私有仓库**，`Chobits-Chii-Mascot-Release`
 里没有模型——所以"远程源"现在没有现成的公开地址。可行的托管点是**本仓库的 GitHub Pages**
 （`https://anime2real.github.io/Chobits-Chii-DSH/`，已是公开站点、`access-control-allow-origin: *`，
 照片墙的插画本来就走这里），把 web 变体放进去与现有做法一致。
