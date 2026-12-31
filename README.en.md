@@ -14,9 +14,19 @@
   </p>
 </div>
 
+## 🚀 Install · [View on npm](https://www.npmjs.com/package/chobits-chii-dsh)
+
+Install DeepSeek Harness and run `dsh web` once. Installation tested on `0.2.1-rc.5` and `0.4.0-rc.2`.
+
+```sh
+dsh plugin --profile web add chobits-chii-dsh@1.1.0
+```
+
+Restart `dsh web` or refresh the page after installation.
+
 <p align="center">
-  <img src="docs/preview-light.png" alt="Light mode preview" width="49%" />
-  <img src="docs/preview-dark.png" alt="Dark mode preview" width="49%" />
+  <img src="https://raw.githubusercontent.com/Anime2Real/Chobits-Chii-DSH/main/docs/preview-light.png" alt="Light mode preview" width="49%" />
+  <img src="https://raw.githubusercontent.com/Anime2Real/Chobits-Chii-DSH/main/docs/preview-dark.png" alt="Dark mode preview" width="49%" />
 </p>
 
 > ⚠️ **Code is PolyForm Noncommercial 1.0.0, assets are not.** Chobits and its characters are copyright CLAMP and the relevant rights holders. The code of this project is released under the [PolyForm Noncommercial 1.0.0 License](./LICENSE); the illustrations and Live2D model are © Anime2Real and may only be used as part of this plugin, unmodified, for non-commercial purposes — see [ASSETS.md](./ASSETS.md).
@@ -31,19 +41,14 @@
 - **Client-only, build-free install**: `lib/client.js` is committed, so it works right after `dsh plugin add`; illustrations are inlined as data URIs at build time, and the Live2D runtime and model are served by a read-only host-side route
 - **Hot-uninstallable**: all style and DOM injection goes through `ctx.effect`, so disabling or uninstalling the plugin restores everything
 
-## 🚀 Install
-
-Requires DeepSeek Harness (`dsh --version` prints something) and at least one `dsh web` run:
+## Alternative installation and removal
 
 ```sh
-# npm (recommended)
-dsh plugin --profile web add chobits-chii-dsh@1.1.0
-
 # GitHub source (fallback)
 dsh plugin --profile web add github:Anime2Real/Chobits-Chii-DSH
 ```
 
-Restart `dsh web` after installing (or refresh the page). To uninstall:
+Uninstall the plugin
 
 ```sh
 dsh plugin --profile web remove chobits-chii-dsh

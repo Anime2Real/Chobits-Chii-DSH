@@ -14,9 +14,19 @@
   </p>
 </div>
 
+## 🚀 安装 · [npm 发布页](https://www.npmjs.com/package/chobits-chii-dsh)
+
+先安装 DeepSeek Harness 并运行一次 `dsh web`。已在 `0.2.1-rc.5` 和 `0.4.0-rc.2` 验证安装。
+
+```sh
+dsh plugin --profile web add chobits-chii-dsh@1.1.0
+```
+
+安装后重启 `dsh web` 或刷新页面。
+
 <p align="center">
-  <img src="docs/preview-light.png" alt="浅色模式预览" width="49%" />
-  <img src="docs/preview-dark.png" alt="深色模式预览" width="49%" />
+  <img src="https://raw.githubusercontent.com/Anime2Real/Chobits-Chii-DSH/main/docs/preview-light.png" alt="浅色模式预览" width="49%" />
+  <img src="https://raw.githubusercontent.com/Anime2Real/Chobits-Chii-DSH/main/docs/preview-dark.png" alt="深色模式预览" width="49%" />
 </p>
 
 > ⚠️ **代码 PolyForm NC,资产另计。** Chobits 及其角色的版权归 CLAMP 及相关权利方所有;本项目代码以 [PolyForm Noncommercial 1.0.0](./LICENSE) 发布,插画与 Live2D 模型 © Anime2Real,只允许作为本插件的一部分、原样、非商业使用——详见 [ASSETS.md](./ASSETS.md)。
@@ -31,19 +41,14 @@
 - **纯客户端、免构建安装**:`lib/client.js` 已随仓库提交,`dsh plugin add` 后即可用;配图构建期内联为 data URI,Live2D 运行时与模型由 host 半的只读路由伺服
 - **可热卸载**:一切样式与 DOM 注入都走 `ctx.effect`,禁用 / 卸载插件即完全还原
 
-## 🚀 安装
-
-要求已安装 DeepSeek Harness(`dsh --version` 有输出),并至少启动过一次 `dsh web`:
+## 备用安装方式与卸载
 
 ```sh
-# npm(推荐)
-dsh plugin --profile web add chobits-chii-dsh@1.1.0
-
 # GitHub 源(备用)
 dsh plugin --profile web add github:Anime2Real/Chobits-Chii-DSH
 ```
 
-安装后重启 `dsh web`(或刷新页面)。卸载:
+卸载命令
 
 ```sh
 dsh plugin --profile web remove chobits-chii-dsh
