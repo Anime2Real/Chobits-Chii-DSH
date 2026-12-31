@@ -44,9 +44,9 @@
         "ja": "ちぃ絵本風スキン"
       },
       "description": {
-        "en": "Chii-themed picture-book skin for the DeepSeek Harness web UI — neutral warm palette, polaroid photo wall, and a built-in Live2D Chii mascot with gaze following.",
-        "zh": "中性暖调配色、明暗双 token、拍立得照片墙,以及内置 Live2D 小叽桌宠(视线跟随)的小叽绘本风皮肤。",
-        "ja": "ニュートラルな暖色パレット、ライト / ダークの 2 トークン、ポラロイド写真ウォール、視線追従する Live2D ちぃマスコットを備えた DeepSeek Harness Web UI 向けのちぃ絵本風スキンです。"
+        "en": "Chii-themed picture-book skin for the DeepSeek Harness web UI — neutral warm palette, polaroid photo wall, a Live2D companion and an optional shared memory panel.",
+        "zh": "中性暖调配色、明暗双 token、拍立得照片墙,Live2D 小叽桌宠与可选的跨端记忆面板。",
+        "ja": "ニュートラルな暖色パレット、ライト / ダークの 2 トークン、ポラロイド写真ウォール、Live2D ちぃと任意の共有メモリー機能を備えた DeepSeek Harness Web UI 向けのちぃ絵本風スキンです。"
       },
       "author": "Anime2Real",
       "homepage": "https://github.com/Anime2Real/Chobits-Chii-DSH#readme",
@@ -70,13 +70,13 @@
       },
       "versions": [
         {
-          "version": "1.0.2",
-          "publishTimestamp": 1793798694,
+          "version": "1.1.0",
+          "publishTimestamp": 1798685576,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.1-rc.5 <0.3.0"
+            "dsh": ">=0.2.1-rc.5 <0.3.0 || >=0.4.0-rc.2 <0.5.0"
           }
         }
       ]
