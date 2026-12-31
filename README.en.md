@@ -37,7 +37,7 @@ Requires DeepSeek Harness (`dsh --version` prints something) and at least one `d
 
 ```sh
 # npm (recommended)
-dsh plugin --profile web add chobits-chii-dsh
+dsh plugin --profile web add chobits-chii-dsh@1.1.0
 
 # GitHub source (fallback)
 dsh plugin --profile web add github:Anime2Real/Chobits-Chii-DSH

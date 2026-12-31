@@ -37,7 +37,7 @@ DeepSeek Harness がインストール済み(`dsh --version` が出力される)
 
 ```sh
 # npm(推奨)
-dsh plugin --profile web add chobits-chii-dsh
+dsh plugin --profile web add chobits-chii-dsh@1.1.0
 
 # GitHub ソース(予備)
 dsh plugin --profile web add github:Anime2Real/Chobits-Chii-DSH

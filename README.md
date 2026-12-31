@@ -37,7 +37,7 @@
 
 ```sh
 # npm(推荐)
-dsh plugin --profile web add chobits-chii-dsh
+dsh plugin --profile web add chobits-chii-dsh@1.1.0
 
 # GitHub 源(备用)
 dsh plugin --profile web add github:Anime2Real/Chobits-Chii-DSH
