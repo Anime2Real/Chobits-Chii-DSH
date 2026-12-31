@@ -6,7 +6,7 @@
 // 由 scripts/build.mjs 将 __TOKENS__ / __CSS__ / __ASSETS__ 三个占位符
 // 替换为内联内容后生成 lib/client.js。
 //
-// DSH 客户端契约(对齐 dsh 0.2.x):
+// DSH 客户端契约(dsh 0.2.x / 0.4.x):
 //   window.__ModuleLoader__.load({ id, factory })
 //   factory(require) 返回 CJS 模块,exports.apply(ctx) 在首次 materialize 时调用。
 //   ctx 服务:theme / slots / modules / settings / remote …(均为可选能力,缺失要容忍)
@@ -174,8 +174,36 @@ window.__ModuleLoader__.load({
 
     // Live2D 桌宠:默认开启;首屏之后空闲时再加载(3.4 MB,vendor + 模型)。
     // 开关在 Plugins 页本 bundle 的配置页里(plugins.bundle.config),关掉后可随时开回来。
+    // Never inspect the host transcript. Only submit text entered in the memory panel.
+    var memoryDevice = null
+    function localSessions() {
+      var key = PLUGIN_ID + ':profile-v1'
+      var scope = 'temporary'
+      var subject
+      if (window.crypto && window.crypto.getRandomValues) {
+        var bytes = window.crypto.getRandomValues(new Uint8Array(16))
+        subject = Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0') }).join('')
+        try {
+          var saved = window.localStorage.getItem(key)
+          if (saved === null) window.localStorage.setItem(key, subject)
+          var current = window.localStorage.getItem(key)
+          if (current && /^[0-9a-f]{32}$/.test(current)) {
+            subject = current
+            scope = 'local'
+          }
+        } catch (_) { /* Browser storage is optional. */ }
+      } else {
+        subject = Date.now().toString(36) + Math.random().toString(36).slice(2)
+      }
+      return (__SESSION_RUNTIME__)({ client: 'dsh', subject: subject, scope: scope })
+    }
+
     function setupMascot(ctx) {
-      var runningSessions = {}
+      var sessions
+      var active = new Map()
+      // Read-only snapshots, without any chat content or host credentials.
+      exports.activeConversations = function () { return Array.from(active.values()) }
+      var behavior = (__CHARACTER_RUNTIME__)()
       var disposeRemote = null
       var disposeIdleCallback = null
       var disposeDomReady = null
@@ -183,20 +211,14 @@ window.__ModuleLoader__.load({
       var started = false
 
       function sync() {
-        var anyRunning = false
-        for (var id in runningSessions) {
-          if (runningSessions[id]) {
-            anyRunning = true
-            break
-          }
-        }
-        ChiiLive2D.setState(anyRunning ? 'thinking' : 'idle')
+        ChiiLive2D.setState(behavior.getState())
       }
 
       function start() {
         if (started) return
         started = true
-        ChiiLive2D.mount().catch(function () {
+        if (!sessions) sessions = localSessions()
+        ChiiLive2D.mount().then(sync).catch(function () {
           // 加载失败就安静退回照片墙,不再重试
           started = false
           stop()
@@ -204,9 +226,22 @@ window.__ModuleLoader__.load({
         var remote = typeof ctx.get === 'function' ? ctx.get('remote') : undefined
         if (remote && typeof remote.$on === 'function') {
           disposeRemote = remote.$on('api-session/status', function (sessionId, running) {
-            if (running) runningSessions[sessionId] = true
-            else delete runningSessions[sessionId]
-            sync()
+            if (!started || (typeof sessionId !== 'string' && typeof sessionId !== 'number')) return
+            var id = String(sessionId)
+            if (!id || id !== id.trim() || /[\u0000-\u001f\u007f]/.test(id)) return
+            var conversation = active.get(id)
+            if (running && !conversation) {
+              // DSH reports activity only. Never assume consent to persist agent data.
+              var owner = memoryDevice
+                ? (__SESSION_RUNTIME__)({ client: 'dsh', scope: 'account', subject: memoryDevice.subject })
+                : sessions
+              conversation = owner.open(__CHARACTER_ID__, id, { ephemeral: true })
+              active.set(id, conversation)
+            } else if (!running && conversation) {
+              active.delete(id)
+            } else return
+            var result = behavior.dispatch({ type: running ? 'think' : 'finish', id: conversation.sessionId })
+            if (result.changed) sync()
           })
         }
       }
@@ -219,7 +254,8 @@ window.__ModuleLoader__.load({
         }
         // 退订期间收不到 status 事件，这张表就此失效：不清会让「关掉再开」后
         // 永远残留一个 running 会话，桌宠在空闲时也一直播 thinking
-        runningSessions = {}
+        active.clear()
+        behavior.dispatch({ type: 'reset' })
         if (disposeIdleCallback) {
           disposeIdleCallback()
           disposeIdleCallback = null
@@ -285,6 +321,37 @@ window.__ModuleLoader__.load({
         warn('react unavailable, bundle config skipped', error)
         return
       }
+      var MemoryPanel = (__MEMORY_PANEL__)(React, async function (action, args) {
+        var ch = __CHARACTER_ID__
+        var notice
+        try {
+          if (action === 'login') {
+            var api = (__MEMORY_CLIENT__)({client:'dsh',endpoint:args.endpoint})
+            memoryDevice = api.device(await api.bind(args.code))
+            action = 'status'
+          }
+          if (!memoryDevice) return null
+          if (action === 'logout') { await memoryDevice.unbind(); memoryDevice = null; ChiiLive2D.setDelivery('neutral'); return null }
+          if (action === 'search') return {matches: await memoryDevice.recall(ch,args.value)}
+          if (action === 'forget') { await memoryDevice.forget(ch,args.value); action='status' }
+          if (action === 'analyze') {
+            var analysis=await memoryDevice.observe(ch,args.value,crypto.randomUUID())
+            notice=analysis.id?'已提取偏好':'没有新增偏好，已检查语气'
+            action='status'
+          }
+          if (action === 'save') {
+            var saved=await memoryDevice.remember(ch,args.value,crypto.randomUUID())
+            notice=saved.created?'已保存':'已有相同记忆'
+            action='status'
+          }
+          var snapshot=await memoryDevice.manage(ch,action,action==='status'?'':args.value)
+          ChiiLive2D.setDelivery(snapshot.delivery||'neutral')
+          return Object.assign(snapshot,{notice:notice})
+        } catch(error) {
+          if (error.message==='Memory HTTP 401') { memoryDevice=null; ChiiLive2D.setDelivery('neutral'); if (action!=='login') return null }
+          throw error
+        }
+      }, 'dsh')
       function ChiiMascotConfig() {
         var pair = React.useState(ChiiLive2D.isEnabled())
         var enabled = pair[0]
@@ -294,46 +361,49 @@ window.__ModuleLoader__.load({
         }, [])
         return React.createElement(
           'div',
-          { className: 'chobits-chii-config' },
-          React.createElement(
-            'div',
-            { className: 'chobits-chii-config-text' },
-            React.createElement('div', { className: 'chobits-chii-config-title' }, '小叽桌宠'),
+          { className: 'chobits-chii-settings' },
+          React.createElement('div', { className: 'chobits-chii-config' },
             React.createElement(
-              'p',
-              { className: 'chobits-chii-config-desc' },
-              '在右下角显示 Live2D 小叽,按会话运行状态切换动作。关掉后随时可以在这里开回来。'
+              'div',
+              { className: 'chobits-chii-config-text' },
+              React.createElement('div', { className: 'chobits-chii-config-title' }, '小叽桌宠'),
+              React.createElement(
+                'p',
+                { className: 'chobits-chii-config-desc' },
+                '在右下角显示 Live2D 小叽,按会话运行状态切换动作。关掉后随时可以在这里开回来。'
+              ),
+              React.createElement(
+                'p',
+                { className: 'chobits-chii-config-org' },
+                '小叽来自 ',
+                React.createElement(
+                  'a',
+                  {
+                    href: 'https://github.com/Anime2Real',
+                    target: '_blank',
+                    rel: 'noopener noreferrer'
+                  },
+                  'Anime2Real'
+                ),
+                '，点击链接查看项目。'
+              )
             ),
             React.createElement(
-              'p',
-              { className: 'chobits-chii-config-org' },
-              '小叽来自 ',
-              React.createElement(
-                'a',
-                {
-                  href: 'https://github.com/Anime2Real',
-                  target: '_blank',
-                  rel: 'noopener noreferrer'
-                },
-                'Anime2Real'
-              ),
-              ' —— 把二次元角色做成能真正跑起来的东西,全部开源。'
+              'button',
+              {
+                type: 'button',
+                role: 'switch',
+                'aria-checked': enabled ? 'true' : 'false',
+                'aria-label': '小叽桌宠',
+                className: 'chobits-chii-switch' + (enabled ? ' is-on' : ''),
+                onClick: function () {
+                  ChiiLive2D.setEnabled(!ChiiLive2D.isEnabled())
+                }
+              },
+              React.createElement('span', { className: 'chobits-chii-switch-thumb' })
             )
           ),
-          React.createElement(
-            'button',
-            {
-              type: 'button',
-              role: 'switch',
-              'aria-checked': enabled ? 'true' : 'false',
-              'aria-label': '小叽桌宠',
-              className: 'chobits-chii-switch' + (enabled ? ' is-on' : ''),
-              onClick: function () {
-                ChiiLive2D.setEnabled(!ChiiLive2D.isEnabled())
-              }
-            },
-            React.createElement('span', { className: 'chobits-chii-switch-thumb' })
-          )
+          React.createElement(MemoryPanel)
         )
       }
       ctx.effect(function () {
@@ -382,6 +452,30 @@ window.__ModuleLoader__.load({
         ctx.effect(function () {
           return setupMascot(ctx)
         }, PLUGIN_ID + ': live2d')
+        ctx.effect(function(){
+          var toast, timer, lastActivity=0
+          function activity(event){if(memoryDevice && event.isTrusted) lastActivity=Date.now()}
+          document.addEventListener?.('pointerdown',activity,true)
+          document.addEventListener?.('wheel',activity,true)
+          var stop=(__RELATIONSHIP__)(function(){
+            var busy=!!(exports.activeConversations && exports.activeConversations().length)
+            return memoryDevice && !document.hidden ? {device:memoryDevice,character:__CHARACTER_ID__,busy:busy,idleSeconds:function(){
+              return busy?0:(Date.now()-lastActivity)/1000
+            }} : undefined
+          }, function(notice){
+            if(toast) toast.remove()
+            clearTimeout(timer)
+            toast=document.createElement('button')
+            toast.type='button'
+            toast.textContent=notice.kind==='date'?'小叽有一条重要日期提醒，请查看记忆面板':notice.body
+            toast.setAttribute('role','status')
+            toast.style.cssText='position:fixed;right:24px;bottom:28px;z-index:10000;max-width:320px;padding:14px;border-radius:12px;background:Canvas;color:CanvasText;box-shadow:0 3px 16px #0002'
+            toast.onclick=function(){toast.remove()}
+            document.body.appendChild(toast)
+            timer=setTimeout(function(){toast.remove()},15000)
+          },60000,ChiiLive2D.setDelivery)
+          return function(){document.removeEventListener?.('pointerdown',activity,true);document.removeEventListener?.('wheel',activity,true);stop(); clearTimeout(timer); if(toast)toast.remove();memoryDevice=null}
+        }, PLUGIN_ID + ': reminders')
         registerBundleConfig(ctx)
       } else {
         setupMascot(ctx)

@@ -7,7 +7,7 @@
     <a href="https://www.npmjs.com/package/chobits-chii-dsh"><img alt="npm" src="https://img.shields.io/npm/v/chobits-chii-dsh.svg"></a>
     <a href="LICENSE"><img alt="License: PolyForm NC 1.0.0" src="https://img.shields.io/badge/License-PolyForm%20NC%201.0.0-orange.svg"></a>
     <a href="https://github.com/topics/dsh-plugin"><img alt="dsh-plugin" src="https://img.shields.io/badge/topic-dsh--plugin-b0687f"></a>
-    <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="dshTarget" src="https://img.shields.io/badge/dsh-0.2.1--rc.5-b0687f"></a>
+    <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="dshTarget" src="https://img.shields.io/badge/dsh-0.4.0--rc.2-b0687f"></a>
   </p>
   <p>
     <a href="./README.md">简体中文</a> ｜ <a href="./README.ja.md">日本語</a> ｜ <a href="./README.en.md">English</a>
@@ -65,11 +65,17 @@ https://anime2real.github.io/Chobits-Chii-DSH/market/index.json
 dsh plugin --profile web add ./
 ```
 
+### 可选记忆与隐私
+
+仅使用皮肤和 Live2D 无需账号。要连接记忆服务，请运行 `dsh web --host 127.0.0.1 --port 15142`，从该地址打开 **插件 → chobits-chii-dsh → 小叽的记忆**，输入服务管理员为 DSH 签发的一次性配对码。其他来源需要服务端单独允许。
+
+仅在受信任的宿主和服务间配对。插件只监听会话运行状态，不读取或上传聊天正文。绑定后，记忆服务会收到设备请求、你在面板主动提交的内容及提醒轮询。刷新后需要重新登录，离开前请退出登录以撤销本机授权。
+
 ## 🧩 兼容性
 
 | 项 | 值 |
 | --- | --- |
-| `engines.dsh` | `>=0.2.1-rc.5 <0.3.0` |
+| `engines.dsh` | `>=0.2.1-rc.5 <0.3.0 \|\| >=0.4.0-rc.2 <0.5.0` |
 | 暗色选择器 | `body[data-ds-dark-theme]` |
 | token 名来源 | `@deepseek-ai/dsh-client-ui-theme@0.2.1-rc.5` 内置设计平台样式 |
 
@@ -129,8 +135,8 @@ scripts/market-index.mjs # 生成 Discover 索引
 - **v0.3**:中性配色 + 横竖拍立得 + 侧边栏/正文避让(仅用落地页 5 张图)
 - **v1.0**:Live2D 小叽桌宠 —— 内置 web 精简模型、右下角常驻、视线跟随、`running → Look` / 空闲 → `Idle`、Plugins 页开关
 - **v1.0.1**:Live2D 贴图切到 1024×1024(模型体积 2.5 MB),随运行时源模型重导出
-- **v1.0.2(当前)**:README 补英文 / 日文两版与语言切换,包描述三语
-- **v1.1**:更多状态联动(审批 → 警觉、完成 / 失败 → 表情)、桌宠可拖动、缩放设置项
+- **v1.0.2**:README 补英文 / 日文两版与语言切换,包描述三语
+- **v1.1.0** — 适配 DSH 0.4.0-rc.2，支持并发会话状态、可选跨端记忆和提醒。
 - **v1.2**:无障碍与性能巡检(1024 贴图变体已落地)
 
 ## 🏠 关于 Anime2Real
@@ -138,7 +144,7 @@ scripts/market-index.mjs # 生成 Discover 索引
 [Anime2Real](https://github.com/Anime2Real) 是一群把「二次元角色」做成能真正跑起来的东西的开发者:桌宠、语音、Live2D、3D、对话模型,一路从素材生产做到能安装的成品,能公开的部分全部源码公开。小叽(Chii)是我们的第一个角色,这个皮肤只是她在 DeepSeek Harness 里的一个落脚点。
 
 - 组织主页:[github.com/Anime2Real](https://github.com/Anime2Real)
-- 想看小叽在桌面上活起来:[Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) / [发布页](https://anime2real.github.io/Chobits-Chii-Mascot-Release/)
+- 想看小叽在桌面上活起来:[Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) / [发布页](https://anime2real.cn/mascot/)
 - 想给她一副嗓子:[Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) · [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR)
 - 想看模型怎么做出来的:[Chobits-Chii-Live2D](https://github.com/Anime2Real/Chobits-Chii-Live2D)
 - 想参与:每个仓库的 issue 都开着,欢迎提想法、报问题、交 PR;点个 Star 也能让更多人找到我们
@@ -148,7 +154,7 @@ scripts/market-index.mjs # 生成 Discover 索引
 | 项目 | 说明 |
 | --- | --- |
 | [Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) | 桌面精灵客户端(Electron + Live2D,本插件第二阶段的模型来源) |
-| [Chobits-Chii-Mascot-Release](https://github.com/Anime2Real/Chobits-Chii-Mascot-Release) | 桌面精灵公开发布渠道与[产品主页](https://anime2real.github.io/Chobits-Chii-Mascot-Release/)(皮肤配色与配图来源) |
+| [Chobits-Chii-Mascot-Release](https://github.com/Anime2Real/Chobits-Chii-Mascot-Release) | 桌面精灵公开发布渠道与[产品主页](https://anime2real.cn/mascot/)(皮肤配色与配图来源) |
 | [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) | 小叽语音合成模型 |
 | [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR) | 小叽语音识别服务 |
 | [Chobits-Chii-LLM](https://github.com/Anime2Real/Chobits-Chii-LLM) | 小叽日语对话 LLM |

@@ -1,0 +1,67 @@
+name: Test and publish DSH
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version to publish from main
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test && git diff --exit-code -- lib/client.js
+      - run: npm pack --dry-run
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-24.04
+    concurrency: dsh-release
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Publish tested package via npm trusted publishing
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          test "$VERSION" = "$(node -p "require('./package.json').version")"
+          npm pack --json > "$RUNNER_TEMP/pack.json"
+          file=$(jq -r '.[0].filename' "$RUNNER_TEMP/pack.json")
+          integrity=$(jq -r '.[0].integrity' "$RUNNER_TEMP/pack.json")
+          if ! npm view "chobits-chii-dsh@$VERSION" dist.integrity >/dev/null 2>&1; then
+            npm publish "$file" --access public --provenance
+          fi
+          for i in {1..12}; do
+            if [ "$(npm view "chobits-chii-dsh@$VERSION" dist.integrity --prefer-online)" = "$integrity" ]; then
+              node scripts/market-index.mjs --npm && exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - name: Sync Discover index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add market/index.json
+          git diff --cached --quiet || git commit -m 'Sync DSH Discover with npm'
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

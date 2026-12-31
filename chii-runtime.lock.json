@@ -1,0 +1,11 @@
+{
+  "provider": "@chobits/character-runtime",
+  "version": "0.1.0",
+  "sha256": {
+    "src/runtime/character-runtime.mjs": "525b877ffa908715599bd47fcfdc9880d0315e529e4d2b7c5baeb55270df583f",
+    "src/runtime/relationship.mjs": "bfa18d3b8c71e37e3a835ee2b07c6f05d1ca66aa5f7b4c09a3b0634112eeabf9",
+    "src/runtime/memory-panel.mjs": "fec8ec3a3fcec3fbeeaee2b60cb19a40e95e8236832b308d10422117b54d4231",
+    "src/runtime/memory-client.mjs": "50bc0480574727ef3fb095250402b46fc4e8dc1fee8d52afdc8aae29536f1e65",
+    "src/runtime/session-runtime.mjs": "b69be6e3ca7df8612ef719503b0c944019716f275067e60aea8cbb01d003800d"
+  }
+}

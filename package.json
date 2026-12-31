@@ -1,7 +1,7 @@
 {
   "name": "chobits-chii-dsh",
-  "version": "1.0.2",
-  "description": "Chii-themed picture-book skin for the DeepSeek Harness web UI — neutral warm palette, polaroid photo wall, built-in Live2D Chii mascot（小叽绘本风皮肤 · ちぃ絵本風スキン）",
+  "version": "1.1.0",
+  "description": "Chii for DeepSeek Harness Web — picture-book theme, Live2D companion and optional memory panel · 小叽绘本皮肤与可选记忆面板 · ちぃの絵本風テーマとメモリー",
   "type": "module",
   "license": "PolyForm-Noncommercial-1.0.0",
   "author": "Anime2Real",
@@ -18,7 +18,10 @@
     "assets",
     "cordis.patch.yml",
     "ASSETS.md",
-    "NOTICE"
+    "NOTICE",
+    "LICENSE-HISTORY.md",
+    "COMMERCIAL.md",
+    "src/chii.runtime.json"
   ],
   "exports": {
     ".": "./lib/index.js",
@@ -27,7 +30,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "test": "npm run build && npm run smoke"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -43,7 +47,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.5 <0.3.0"
+    "dsh": ">=0.2.1-rc.5 <0.3.0 || >=0.4.0-rc.2 <0.5.0"
   },
   "keywords": [
     "dsh-plugin",

@@ -10,6 +10,15 @@
 //   chii.model3.json 等                web 精简模型(1024 贴图 WebP,约 2.5 MB)
 // ---------------------------------------------------------------------------
 var ChiiLive2D = (function () {
+  var runtime = __CHII_RUNTIME__
+  var deliveryMotion = __DELIVERY__
+  var delivery = 'neutral'
+  var current = 'idle'
+  function setDelivery(next) {
+    if (delivery===next) return
+    delivery=next
+    if(current==='idle') setState(current)
+  }
   var BASE = '/chii-live2d/assets'
   var STORAGE_KEY = 'chobits-chii-dsh:live2d'
   var VENDOR = [
@@ -167,7 +176,7 @@ var ChiiLive2D = (function () {
           resolution: Math.min(window.devicePixelRatio || 1, 2)
         })
         state = { app: app, wrap: parts.wrap, canvas: parts.canvas, model: null }
-        return window.PIXI.live2d.Live2DModel.from(BASE + '/chii.model3.json', { autoInteract: false }).then(
+        return window.PIXI.live2d.Live2DModel.from(BASE + '/' + runtime.live2d.model, { autoInteract: false }).then(
           function (model) {
             if (token !== generation) {
               model.destroy()
@@ -177,11 +186,15 @@ var ChiiLive2D = (function () {
             state.model = model
             state.setState = function (name) {
               if (!model) return
-              var group = name === 'thinking' ? 'Look' : 'Idle'
+              var trigger = runtime.states[name === 'thinking' ? 'thinking' : 'idle']
+              var motion = runtime.live2d.motions[trigger]
+              current=name
+              var cue=name==='idle' && !reduceMotion && deliveryMotion(delivery)
+              var group = cue || motion.group
               try {
                 // motion() 返回 Promise（Look 组未预载，首帧切换要现取 motion3.json），
                 // 同步 try/catch 抓不到它的拒绝 —— 必须挂 catch，否则静默失败 + 未处理拒绝
-                var motionResult = model.motion(group, 0, 2)
+                var motionResult = model.motion(group, motion.index, 2)
                 if (motionResult && typeof motionResult.catch === 'function') {
                   motionResult.catch(function (error) {
                     warn('motion failed: ' + group, error)
@@ -263,6 +276,7 @@ var ChiiLive2D = (function () {
     mount: mount,
     destroy: destroy,
     setState: setState,
+    setDelivery: setDelivery,
     isMounted: isMounted,
     isEnabled: isEnabled,
     setEnabled: setEnabled,

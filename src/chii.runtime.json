@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "character": {
+    "id": "chii-default",
+    "name": "Chii",
+    "version": "1.0.0",
+    "language": "ja"
+  },
+  "states": {
+    "idle": "idle",
+    "listening": "idle",
+    "thinking": "thinking",
+    "speaking": "talk",
+    "interrupted": "surprised",
+    "error": "failure"
+  },
+  "live2d": {
+    "model": "chii.model3.json",
+    "mouthParameter": "ParamMouthOpenY",
+    "motions": {
+      "idle": {
+        "group": "Idle",
+        "index": 0
+      },
+      "thinking": {
+        "group": "Look",
+        "index": 0
+      },
+      "talk": {
+        "group": "Talk",
+        "index": 0
+      },
+      "surprised": {
+        "group": "Surprise",
+        "index": 0
+      },
+      "failure": {
+        "group": "Sad",
+        "index": 0
+      }
+    }
+  },
+  "assets": {
+    "desktop": {
+      "mocSha256": "9ecfb557d6a72463f9903da287f263b65a7bc92f7d7d1953c7c794fc4daeaaac",
+      "bundleSha256": "faddd9696c940eb558d35cea37f508e8b0665c7254f4f4ce39ea3e6a028b5776"
+    },
+    "web": {
+      "mocSha256": "db85140866d149c955c7ae963ba0f452f3d75bbef1d28ab1ad4191f96da1dbf2",
+      "bundleSha256": "9f571c696a51fa34ae70bb88e0a2cdd84b96b295144212a2064ebf090f161b05"
+    }
+  }
+}

@@ -40,7 +40,7 @@
 
 ## Assets License (English summary)
 
-The **code** in this repository is released under the [MIT License](./LICENSE). **The assets are not.**
+The **code** in this repository is released under the [PolyForm Noncommercial 1.0.0](./LICENSE). **The assets are not.**
 
 Character artwork and the Chii Live2D model are © Anime2Real, all rights reserved; the character itself
 (Chii / ちぃ, *Chobits*) belongs to CLAMP and its rights holders, and Anime2Real neither claims nor can grant
@@ -51,3 +51,7 @@ for third-party components.
 ## 模型来源
 
 `assets/live2d/chii.model3.json` 等文件由 [Chobits-Chii-Live2D](https://github.com/Anime2Real/Chobits-Chii-Live2D) 的 `pipeline/export-web.mjs` 从现役运行时模型导出的 web 精简版（1024 贴图 WebP）；来源与体积记录在同目录 `SOURCE.md`。
+
+## 角色清单
+
+构建使用仓库内的 [src/chii.runtime.json](src/chii.runtime.json)。角色定义或模型更新后，请按 [Live2D 跨端清单同步说明](https://github.com/Anime2Real/Chobits-Chii-Live2D/blob/main/docs/character-runtime.md) 重新生成并核对 Web 模型指纹。

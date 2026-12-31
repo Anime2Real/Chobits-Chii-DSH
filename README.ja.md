@@ -5,9 +5,9 @@
   <p>
     <a href="https://github.com/Anime2Real/Chobits-Chii-DSH"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Chobits--Chii--DSH-181717?logo=github"></a>
     <a href="https://www.npmjs.com/package/chobits-chii-dsh"><img alt="npm" src="https://img.shields.io/npm/v/chobits-chii-dsh.svg"></a>
-    <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green.svg"></a>
+    <a href="LICENSE"><img alt="License: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/License-PolyForm%20NC-orange.svg"></a>
     <a href="https://github.com/topics/dsh-plugin"><img alt="dsh-plugin" src="https://img.shields.io/badge/topic-dsh--plugin-b0687f"></a>
-    <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="dshTarget" src="https://img.shields.io/badge/dsh-0.2.1--rc.5-b0687f"></a>
+    <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="dshTarget" src="https://img.shields.io/badge/dsh-0.4.0--rc.2-b0687f"></a>
   </p>
   <p>
     <a href="./README.md">简体中文</a> ｜ <a href="./README.ja.md">日本語</a> ｜ <a href="./README.en.md">English</a>
@@ -19,7 +19,7 @@
   <img src="docs/preview-dark.png" alt="ダークモードのプレビュー" width="49%" />
 </p>
 
-> ⚠️ **コードは MIT、アセットは別扱いです。** Chobits およびそのキャラクターの著作権は CLAMP ならびに権利者に帰属します。本プロジェクトのコードは [MIT ライセンス](./LICENSE) で公開していますが、イラストと Live2D モデルは © Anime2Real であり、本プラグインの一部として、改変せず、非商用に限って使用できます——詳細は [ASSETS.md](./ASSETS.md) をご覧ください。
+> ⚠️ **コードは PolyForm Noncommercial 1.0.0、アセットは別扱いです。** Chobits およびそのキャラクターの著作権は CLAMP ならびに権利者に帰属します。本プロジェクトのコードは [PolyForm Noncommercial 1.0.0 ライセンス](./LICENSE) で公開していますが、イラストと Live2D モデルは © Anime2Real であり、本プラグインの一部として、改変せず、非商用に限って使用できます——詳細は [ASSETS.md](./ASSETS.md) をご覧ください。
 
 ## ✨ 機能
 
@@ -65,11 +65,17 @@ https://anime2real.github.io/Chobits-Chii-DSH/market/index.json
 dsh plugin --profile web add ./
 ```
 
+### 任意のメモリー機能とプライバシー
+
+スキンと Live2D はアカウントなしで使えます。`dsh web --host 127.0.0.1 --port 15142` で起動し、そのアドレスで **プラグイン → chobits-chii-dsh → 小叽的记忆** を開いて、管理者が発行した DSH 用のワンタイムコードを入力します。他のオリジンはサーバー側で許可が必要です。
+
+信頼できる環境でのみ連携してください。プラグインはセッションの実行状態を参照し、会話本文は読み取りも送信もしません。連携すると、端末のリクエスト、パネルから送信した内容、通知の確認がサービスに届きます。終了前にログアウトして端末の権限を解除してください。再読み込み後は再ログインが必要です。
+
 ## 🧩 互換性
 
 | 項目 | 値 |
 | --- | --- |
-| `engines.dsh` | `>=0.2.1-rc.5 <0.3.0` |
+| `engines.dsh` | `>=0.2.1-rc.5 <0.3.0 \|\| >=0.4.0-rc.2 <0.5.0` |
 | ダークセレクター | `body[data-ds-dark-theme]` |
 | トークン名の由来 | `@deepseek-ai/dsh-client-ui-theme@0.2.1-rc.5` に組み込まれたデザインプラットフォームのスタイル |
 
@@ -129,8 +135,8 @@ scripts/market-index.mjs # Discover インデックスの生成
 - **v0.3**:ニュートラル配色 + 縦横ポラロイド + サイドバー/本文の回避(ランディングページの 5 枚のみ使用)
 - **v1.0**:Live2D ちぃマスコット —— 軽量 Web モデル同梱、右下に常駐、視線追従、`running → Look` / アイドル → `Idle`、Plugins ページの切り替え
 - **v1.0.1**:Live2D テクスチャを 1024×1024 に変更(モデル 2.5 MB)、ランタイムソースモデルから再エクスポート
-- **v1.0.2(現在)**:README に英語 / 日本語版を追加して言語切り替え、パッケージ説明を三言語化
-- **v1.1**:さらなる状態連動(承認 → 警戒、完了 / 失敗 → 表情)、マスコットのドラッグ、拡大率の設定項目
+- **v1.0.2**:README に英語 / 日本語版を追加して言語切り替え、パッケージ説明を三言語化
+- **v1.1.0** — DSH 0.4.0-rc.2 に対応し、複数セッションの状態管理、任意の共有メモリーと通知を追加しました。
 - **v1.2**:アクセシビリティとパフォーマンスの点検(1024 テクスチャ版は対応済み)
 
 ## 🏠 Anime2Real について
@@ -138,7 +144,7 @@ scripts/market-index.mjs # Discover インデックスの生成
 [Anime2Real](https://github.com/Anime2Real) は、「アニメのキャラクター」を実際に動くものにする開発者たちの集まりです。デスクトップマスコット、音声、Live2D、3D、対話モデルまで、素材制作からインストールできる製品まで一貫して手がけ、すべてオープンソースで公開しています。ちぃは私たちの最初のキャラクターで、このスキンは彼女が DeepSeek Harness の中に住む場所のひとつです。
 
 - 組織ページ:[github.com/Anime2Real](https://github.com/Anime2Real)
-- ちぃをデスクトップで動かしたい:[Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) / [配布ページ](https://anime2real.github.io/Chobits-Chii-Mascot-Release/)
+- ちぃをデスクトップで動かしたい:[Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) / [配布ページ](https://anime2real.cn/mascot/)
 - 声をあげたい:[Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) · [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR)
 - モデルの作り方を見たい:[Chobits-Chii-Live2D](https://github.com/Anime2Real/Chobits-Chii-Live2D)
 - 参加したい:各リポジトリの issue は常に開いています。アイデア、不具合報告、PR を歓迎します。Star を付けていただけると、より多くの人に見つけてもらえます
@@ -148,7 +154,7 @@ scripts/market-index.mjs # Discover インデックスの生成
 | プロジェクト | 説明 |
 | --- | --- |
 | [Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) | デスクトップマスコットクライアント(Electron + Live2D、本プラグイン第 2 段階のモデル提供元) |
-| [Chobits-Chii-Mascot-Release](https://github.com/Anime2Real/Chobits-Chii-Mascot-Release) | デスクトップマスコットの公開配布チャンネルと[製品ページ](https://anime2real.github.io/Chobits-Chii-Mascot-Release/)(配色とイラストの提供元) |
+| [Chobits-Chii-Mascot-Release](https://github.com/Anime2Real/Chobits-Chii-Mascot-Release) | デスクトップマスコットの公開配布チャンネルと[製品ページ](https://anime2real.cn/mascot/)(配色とイラストの提供元) |
 | [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) | ちぃ音声合成モデル |
 | [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR) | ちぃ音声認識サービス |
 | [Chobits-Chii-LLM](https://github.com/Anime2Real/Chobits-Chii-LLM) | ちぃ日本語対話 LLM |
@@ -156,12 +162,12 @@ scripts/market-index.mjs # Discover インデックスの生成
 
 ## 📄 ライセンス
 
-**コードは [MIT](./LICENSE)、アセットは MIT の対象外です。** コードのオープンソースは素材のオープンソースではありません——
+[PolyForm Noncommercial 1.0.0](./LICENSE) · [ASSETS.md](./ASSETS.md)
 
-- **コード**(`src/`、`lib/client.js`、`lib/index.js`、`scripts/`、`cordis.patch.yml`):MIT
+- **コード**(`src/`、`lib/client.js`、`lib/index.js`、`scripts/`、`cordis.patch.yml`):PolyForm Noncommercial 1.0.0
 - **アセット**(`assets/` のイラスト 5 枚、`assets/live2d/` のモデルとランタイムライブラリ、`docs/` のプレビュー画像):© Anime2Real、全権利保留。本プラグインの一部として、改変せず、非商用に限って使用でき、単独での抽出や再配布はできません。詳細は [ASSETS.md](./ASSETS.md) をご覧ください
 - **キャラクター形象**(ちぃ / Chii、「ちょびっツ」)の著作権は CLAMP ならびに権利者に帰属します。Anime2Real はこれらの権利を主張せず、許諾することもできません
 - **サードパーティコンポーネント**:`live2dcubismcore.min.js`(Live2D Cubism Core)は [Live2D Proprietary Software License](https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html) に基づきパッケージに同梱しています(公式の `RedistributableFiles.txt` リストが再配布を許可)。ライセンス全文は同ディレクトリの `LICENSE-Live2D-Core.md` にあります。`pixi.min.js` / `live2d.min.js` / `pixi-live2d-display.min.js` は MIT——まとめは [NOTICE](./NOTICE) をご覧ください
 - **モデルの出所**:`assets/live2d/chii.model3.json` などは、[Chobits-Chii-Live2D](https://github.com/Anime2Real/Chobits-Chii-Live2D) の `pipeline/export-web.mjs` が現行ランタイムモデルからエクスポートした Web 軽量版(1024 テクスチャ WebP)です。出所とサイズは同ディレクトリの `SOURCE.md` に記録しています
 
-> 補足:GitHub のライセンス判定は `LICENSE` のみを見るため、リポジトリページには MIT と表示されます——アセットの条件は本 README と [ASSETS.md](./ASSETS.md) が優先します。
+[LICENSE-HISTORY.md](./LICENSE-HISTORY.md) · [COMMERCIAL.md](./COMMERCIAL.md)

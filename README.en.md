@@ -5,9 +5,9 @@
   <p>
     <a href="https://github.com/Anime2Real/Chobits-Chii-DSH"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Chobits--Chii--DSH-181717?logo=github"></a>
     <a href="https://www.npmjs.com/package/chobits-chii-dsh"><img alt="npm" src="https://img.shields.io/npm/v/chobits-chii-dsh.svg"></a>
-    <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green.svg"></a>
+    <a href="LICENSE"><img alt="License: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/License-PolyForm%20NC-orange.svg"></a>
     <a href="https://github.com/topics/dsh-plugin"><img alt="dsh-plugin" src="https://img.shields.io/badge/topic-dsh--plugin-b0687f"></a>
-    <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="dshTarget" src="https://img.shields.io/badge/dsh-0.2.1--rc.5-b0687f"></a>
+    <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="dshTarget" src="https://img.shields.io/badge/dsh-0.4.0--rc.2-b0687f"></a>
   </p>
   <p>
     <a href="./README.md">简体中文</a> ｜ <a href="./README.ja.md">日本語</a> ｜ <a href="./README.en.md">English</a>
@@ -19,7 +19,7 @@
   <img src="docs/preview-dark.png" alt="Dark mode preview" width="49%" />
 </p>
 
-> ⚠️ **Code is MIT, assets are not.** Chobits and its characters are copyright CLAMP and the relevant rights holders. The code of this project is released under the [MIT License](./LICENSE); the illustrations and Live2D model are © Anime2Real and may only be used as part of this plugin, unmodified, for non-commercial purposes — see [ASSETS.md](./ASSETS.md).
+> ⚠️ **Code is PolyForm Noncommercial 1.0.0, assets are not.** Chobits and its characters are copyright CLAMP and the relevant rights holders. The code of this project is released under the [PolyForm Noncommercial 1.0.0 License](./LICENSE); the illustrations and Live2D model are © Anime2Real and may only be used as part of this plugin, unmodified, for non-commercial purposes — see [ASSETS.md](./ASSETS.md).
 
 ## ✨ Features
 
@@ -65,11 +65,17 @@ Local development install (from the repository directory, linked into the profil
 dsh plugin --profile web add ./
 ```
 
+### Optional memory and privacy
+
+The skin and Live2D work without an account. Run `dsh web --host 127.0.0.1 --port 15142` and open **Plugins → chobits-chii-dsh → 小叽的记忆** from that origin. Enter a one-time DSH pairing code from your memory service administrator. Other origins require explicit server configuration.
+
+Pair only with a trusted host and service. The plugin observes session activity without reading or uploading chat transcripts. After pairing, the service receives device requests, entries you submit in the panel and reminder polls. Sign out before leaving to revoke this device. Reloading requires a new login.
+
 ## 🧩 Compatibility
 
 | Item | Value |
 | --- | --- |
-| `engines.dsh` | `>=0.2.1-rc.5 <0.3.0` |
+| `engines.dsh` | `>=0.2.1-rc.5 <0.3.0 \|\| >=0.4.0-rc.2 <0.5.0` |
 | Dark selector | `body[data-ds-dark-theme]` |
 | Token source | design-platform styles built into `@deepseek-ai/dsh-client-ui-theme@0.2.1-rc.5` |
 
@@ -129,8 +135,8 @@ scripts/market-index.mjs # generates the Discover index
 - **v0.3**: neutral palette + portrait/landscape Polaroids + sidebar/content avoidance (landing-page five images only)
 - **v1.0**: Live2D Chii mascot — bundled web slim model, bottom-right corner, gaze following, `running → Look` / idle → `Idle`, Plugins page toggle
 - **v1.0.1**: Live2D textures moved to 1024×1024 (2.5 MB model), re-exported from the runtime source model
-- **v1.0.2 (current)**: English and Japanese READMEs with a language switcher; package description in Chinese, Japanese and English
-- **v1.1**: more state triggers (approval → alert, turn done / failed → expressions), draggable mascot, scale setting
+- **v1.0.2**: English and Japanese READMEs with a language switcher; package description in Chinese, Japanese and English
+- **v1.1.0** — Adds DSH 0.4.0-rc.2 support, concurrent session tracking, optional shared memory and reminders.
 - **v1.2**: accessibility and performance pass (1024 texture variant done)
 
 ## 🏠 About Anime2Real
@@ -138,7 +144,7 @@ scripts/market-index.mjs # generates the Discover index
 [Anime2Real](https://github.com/Anime2Real) is a group of developers who turn "anime characters" into things that actually run: desktop mascots, speech, Live2D, 3D, dialogue models — all the way from asset production to installable products, all open source. Chii is our first character, and this skin is just one place she lives inside DeepSeek Harness.
 
 - Organization: [github.com/Anime2Real](https://github.com/Anime2Real)
-- Want to see Chii come alive on your desktop: [Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) / [release page](https://anime2real.github.io/Chobits-Chii-Mascot-Release/)
+- Want to see Chii come alive on your desktop: [Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) / [release page](https://anime2real.cn/mascot/)
 - Want to give her a voice: [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) · [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR)
 - Want to see how the model is made: [Chobits-Chii-Live2D](https://github.com/Anime2Real/Chobits-Chii-Live2D)
 - Want to join in: issues are open on every repository — ideas, bug reports and PRs are welcome; a star also helps more people find us
@@ -148,7 +154,7 @@ scripts/market-index.mjs # generates the Discover index
 | Project | Description |
 | --- | --- |
 | [Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) | Desktop mascot client (Electron + Live2D; the model source for the second stage of this plugin) |
-| [Chobits-Chii-Mascot-Release](https://github.com/Anime2Real/Chobits-Chii-Mascot-Release) | Public release channel and [product page](https://anime2real.github.io/Chobits-Chii-Mascot-Release/) for the desktop mascot (the source of the palette and illustrations) |
+| [Chobits-Chii-Mascot-Release](https://github.com/Anime2Real/Chobits-Chii-Mascot-Release) | Public release channel and [product page](https://anime2real.cn/mascot/) for the desktop mascot (the source of the palette and illustrations) |
 | [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) | Chii speech synthesis model |
 | [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR) | Chii speech recognition service |
 | [Chobits-Chii-LLM](https://github.com/Anime2Real/Chobits-Chii-LLM) | Chii Japanese dialogue LLM |
@@ -156,12 +162,12 @@ scripts/market-index.mjs # generates the Discover index
 
 ## 📄 License
 
-**Code is released under [MIT](./LICENSE); assets are not.** Open-source code is not open-source assets —
+[PolyForm Noncommercial 1.0.0](./LICENSE) · [ASSETS.md](./ASSETS.md)
 
-- **Code** (`src/`, `lib/client.js`, `lib/index.js`, `scripts/`, `cordis.patch.yml`): MIT
+- **Code** (`src/`, `lib/client.js`, `lib/index.js`, `scripts/`, `cordis.patch.yml`): PolyForm Noncommercial 1.0.0
 - **Assets** (the five illustrations in `assets/`, the models and runtime libs in `assets/live2d/`, the preview images in `docs/`): © Anime2Real, all rights reserved; they may only be used as part of this plugin, unmodified, for non-commercial purposes, and may not be extracted or redistributed on their own. See [ASSETS.md](./ASSETS.md) for the full terms
 - **Character likeness** (Chii from *Chobits*): copyright CLAMP and the relevant rights holders; Anime2Real neither claims nor can grant those rights
 - **Third-party components**: `live2dcubismcore.min.js` (Live2D Cubism Core) is distributed under the [Live2D Proprietary Software License](https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html) (the official `RedistributableFiles.txt` list permits redistribution); the license text is in `LICENSE-Live2D-Core.md` next to it; `pixi.min.js` / `live2d.min.js` / `pixi-live2d-display.min.js` are MIT — see [NOTICE](./NOTICE)
 - **Model source**: `assets/live2d/chii.model3.json` and friends are the slimmed-down web build exported by `pipeline/export-web.mjs` in [Chobits-Chii-Live2D](https://github.com/Anime2Real/Chobits-Chii-Live2D) from the live runtime model (1024 texture WebP); the source and sizes are recorded in `SOURCE.md` in the same directory
 
-> Note: GitHub's license detection only looks at `LICENSE`, so the repository page still shows MIT — the asset terms in this README and [ASSETS.md](./ASSETS.md) govern.
+[LICENSE-HISTORY.md](./LICENSE-HISTORY.md) · [COMMERCIAL.md](./COMMERCIAL.md)

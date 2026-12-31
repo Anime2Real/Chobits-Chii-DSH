@@ -69,9 +69,9 @@ const index = {
       name: pkg.name,
       title: { en: 'Chobits Chii', zh: '小叽绘本皮肤', ja: 'ちぃ絵本風スキン' },
       description: {
-        en: 'Chii-themed picture-book skin for the DeepSeek Harness web UI — neutral warm palette, polaroid photo wall, and a built-in Live2D Chii mascot with gaze following.',
-        zh: '中性暖调配色、明暗双 token、拍立得照片墙,以及内置 Live2D 小叽桌宠(视线跟随)的小叽绘本风皮肤。',
-        ja: 'ニュートラルな暖色パレット、ライト / ダークの 2 トークン、ポラロイド写真ウォール、視線追従する Live2D ちぃマスコットを備えた DeepSeek Harness Web UI 向けのちぃ絵本風スキンです。',
+        en: 'Chii-themed picture-book skin for the DeepSeek Harness web UI — neutral warm palette, polaroid photo wall, a Live2D companion and an optional shared memory panel.',
+        zh: '中性暖调配色、明暗双 token、拍立得照片墙,Live2D 小叽桌宠与可选的跨端记忆面板。',
+        ja: 'ニュートラルな暖色パレット、ライト / ダークの 2 トークン、ポラロイド写真ウォール、Live2D ちぃと任意の共有メモリー機能を備えた DeepSeek Harness Web UI 向けのちぃ絵本風スキンです。',
       },
       author: pkg.author,
       homepage: pkg.homepage,
